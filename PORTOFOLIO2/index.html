@@ -1,0 +1,516 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio Putra</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/feather-icons"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#f8fafc,#eef2ff,#ffffff);
+    color:#111827;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:1rem 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,.8);
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    z-index:999;
+}
+
+.logo{
+    text-decoration:none;
+    font-size:1.5rem;
+    font-weight:700;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.nav-menu{
+    display:flex;
+    gap:2rem;
+}
+
+.nav-menu li{
+    list-style:none;
+}
+
+.nav-menu a{
+    text-decoration:none;
+    color:#111827;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-menu a:hover{
+    color:#2563eb;
+}
+
+.hamburger{
+    display:none;
+    background:none;
+    border:none;
+    cursor:pointer;
+}
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 1rem;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:linear-gradient(#2563eb,#7c3aed);
+    filter:blur(180px);
+    opacity:.2;
+}
+
+.content{
+    position:relative;
+    z-index:2;
+}
+
+.content h1{
+    font-size:5rem;
+    line-height:1;
+    margin-bottom:1rem;
+}
+
+.gradient{
+    background:linear-gradient(
+    90deg,
+    #2563eb,
+    #7c3aed,
+    #ec4899
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.content p{
+    max-width:700px;
+    margin:auto;
+    margin-bottom:2rem;
+    opacity:.8;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 28px;
+    border-radius:50px;
+    text-decoration:none;
+    margin:.5rem;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    color:white;
+}
+
+.btn-secondary{
+    border:1px solid #d1d5db;
+    color:#111827;
+    background:white;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+.about{
+    padding:100px 8%;
+}
+
+.about-container{
+    display:flex;
+    align-items:center;
+    gap:4rem;
+    max-width:1200px;
+    margin:auto;
+}
+
+.about-img{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    border-radius:30px;
+    box-shadow:0 20px 50px rgba(37,99,235,.2);
+}
+
+.about-text h2{
+    font-size:2.5rem;
+    margin-bottom:1rem;
+}
+
+.about-text p{
+    line-height:1.8;
+}
+
+.cards{
+    display:flex;
+    gap:1rem;
+    margin-top:2rem;
+}
+
+.card{
+    background:white;
+    padding:1.5rem;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.project{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.5rem;
+    margin-bottom:3rem;
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:2rem;
+}
+
+.project-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.4s;
+}
+.project-card:hover{
+    transform:translateY(-10px);
+}
+
+.project-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.project-card:hover img{
+    transform:scale(1.08);
+}
+
+.project-card h3{
+    padding:1rem;
+    text-align:center;
+}
+.contact{
+    padding:100px 8%;
+}
+
+.contact-wrapper{
+    max-width:1000px;
+    border:1px solid black;
+    margin:auto;
+    background:white;
+    border-radius:25px;
+    padding:2rem;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+.contact-info{
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+    margin-bottom:2rem;
+}
+
+.info-box{
+    flex:1;
+    min-width:250px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    padding:1rem;
+    border-radius:15px;
+    display:flex;
+    gap:1rem;
+    align-items:center;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+}
+
+input,
+textarea{
+    border: none;
+    outline: none;
+    padding:15px;
+    background-color: rgba(0, 0, 0, 0.356);
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-family:'Poppins',sans-serif;
+}
+
+textarea{
+    min-height:120px;
+}
+
+button{
+    border:none;
+    padding:15px;
+    border-radius:10px;
+    cursor:pointer;
+    color:white;
+    font-weight:600;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+}
+footer{
+    text-align:center;
+    padding:2rem;
+    margin-top:3rem;
+    background:#111827;
+    color:white;
+}
+@media(max-width:768px){
+
+    .content h1{
+        font-size:3rem;
+    }
+
+    .about-container{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .about-img{
+        width:100%;
+        max-width:350px;
+        height:auto;
+    }
+
+    .cards{
+        flex-direction:column;
+    }
+
+    .nav-menu{
+        position:absolute;
+        top:100%;
+        right:-100%;
+        width:250px;
+        background:white;
+        flex-direction:column;
+        padding:1rem;
+        box-shadow:0 10px 20px rgba(0,0,0,.1);
+        transition:.3s;
+    }
+
+    .nav-menu.active{
+        right:0;
+    }
+
+    .hamburger{
+        display:block;
+        color:black;
+    }
+}
+</style>
+</head>
+<body>
+<nav class="navbar">
+    <a href="#" class="logo">Portofolio</a>
+
+    <ul class="nav-menu" id="menu">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#project">Project</a></li>
+        <li><a href="#contact">Kontak</a></li>
+    </ul>
+
+    <button class="hamburger" onclick="toggleMenu()">
+        <i data-feather="menu"></i>
+    </button>
+</nav>
+<section class="hero" id="home">
+    <div class="content">
+        <h1>
+            JUNIOR WEB <br>
+            <span class="gradient">DEVELOPER</span>
+        </h1>
+
+        <p>
+            Membangun website modern, responsif, dan user-friendly
+            dengan fokus pada pengalaman pengguna yang optimal.
+        </p>
+
+        <a href="#project" class="btn btn-primary">Lihat Project</a>
+        <a href="#about" class="btn btn-secondary">Tentang Saya</a>
+    </div>
+</section>
+<section class="about" id="about">
+    <div class="about-container">
+
+        <img src="WhatsApp Image 2026-06-12 at 18.42.15.jpeg" class="about-img">
+
+        <div class="about-text">
+            <h2>Tentang Saya</h2>
+
+            <p>
+                Saya Putra, seorang Junior Web Developer yang memiliki
+                minat besar dalam pengembangan website modern,
+                responsif, dan user-friendly menggunakan HTML, CSS,
+                dan JavaScript.
+            </p>
+
+            <br>
+
+            <p><b>"Keep Learning, Keep Building, Keep Improving."</b></p>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Visi</h3>
+                    <p>
+                        Menjadi developer yang mampu menciptakan solusi
+                        digital yang bermanfaat.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Misi</h3>
+                    <p>
+                        Terus belajar dan mengikuti perkembangan teknologi.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="project" id="project">
+
+    <h2 class="section-title">My Projects</h2>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+            <img src="sejarahtirta.png">
+            <h3>Website Pura Tirta Empul</h3>
+        </div>
+
+        <div class="project-card">
+            <img src="nexus.png">
+            <h3>Company Profile</h3>
+        </div>
+
+        <div class="project-card">
+            <img src="kopikenagnan.png">
+            <h3>Coffee Shop Website</h3>
+        </div>
+
+        <div class="project-card">
+            <img src="ketut.png">
+            <h3>Travel Website</h3>
+        </div>
+
+        <div class="project-card">
+            <img src="travel.png">
+            <h3>Transport Website</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2 class="section-title">Kontak Saya</h2>
+
+    <div class="contact-wrapper">
+
+        <div class="contact-info">
+
+            <div class="info-box">
+                <i data-feather="message-circle"></i>
+                <span>+62 895 1792 7429</span>
+            </div>
+
+            <div class="info-box">
+                <i data-feather="mail"></i>
+                <span>dekwan13012010@gmail.com</span>
+            </div>
+
+        </div>
+
+        <form action="https://formspree.io/f/xpqeodvq" method="POST">
+
+            <input type="text" name="name" placeholder="Nama Anda" required>
+
+            <input type="email" name="email" placeholder="Email Anda" required>
+
+            <textarea name="message" placeholder="Pesan Anda"></textarea>
+
+            <button type="submit">Kirim Pesan</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Putra Portfolio. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("active");
+}
+
+feather.replace();
+</script>
+
+</body>
+</html>
